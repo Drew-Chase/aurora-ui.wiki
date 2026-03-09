@@ -1,6 +1,6 @@
 # Color
 
-The `Color` struct represents an RGBA color with 8-bit channels. It lives in the `aurora_core::color` module.
+The `Color` struct represents an RGBA color with 8-bit channels. It lives in the `aurora_ui::color` module.
 
 ## Struct
 
@@ -86,7 +86,7 @@ A trait for converting hex strings (without a leading `#`) into `Color` values. 
 Returns black (`#000000`) if the string is not valid hex.
 
 ```rust
-use aurora_core::color::StringColor;
+use aurora_ui::color::StringColor;
 
 let color = "ff00ff".color();       // &str
 let color = "00ff00".to_string().color();  // String
@@ -104,8 +104,8 @@ Shorthand macros are available for each constructor:
 | `hsla!(h, s, l, a)` | `Color::from_hsla(h, s, l, a)` |
 
 ```rust
-use aurora_core::color::Color;
-use aurora_core::{rgb, rgba, hsl, hsla};
+use aurora_ui::color::Color;
+use aurora_ui::{rgb, rgba, hsl, hsla};
 
 let magenta = rgb!(255, 0, 255);
 let semi = rgba!(255, 0, 255, 128);
