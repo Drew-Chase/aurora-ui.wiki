@@ -10,5 +10,7 @@ first-class constraint — not an afterthought.
 ### Geometry
 
 - [Rect](Rect) - Rectangle geometry
-- [Point](Point.md) - Point geometry
+- [Point](Point) - Point geometry
 - [Size](Size) - Size geometry
+- [Edges](Edges) - Edge insets (padding, margins, borders)
+- [Corners](Corners) - Corner radii for rounded rectangles

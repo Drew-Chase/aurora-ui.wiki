@@ -1,0 +1,84 @@
+# Edges
+
+The `Edges` struct represents edge insets (top, right, bottom, left) describing spacing around a rectangle. It lives in the `aurora_core::geometry::edges` module. Commonly used for padding, margins, or border widths.
+
+## Struct
+
+```rust
+pub struct Edges {
+	pub top: f32,
+	pub right: f32,
+	pub bottom: f32,
+	pub left: f32,
+}
+```
+
+## Constructors
+
+### `Edges::new(top, right, bottom, left)`
+
+Creates edges from individual values in CSS order.
+
+### `Edges::zero()`
+
+Returns edges where all sides are zero.
+
+### `Edges::all(value)`
+
+Returns edges where all four sides share the same value.
+
+```rust
+let padding = Edges::all(10.0);
+```
+
+### `Edges::symmetric(horizontal, vertical)`
+
+Returns edges with symmetric horizontal and vertical values. `horizontal` is applied to left and right; `vertical` is applied to top and bottom.
+
+```rust
+let margin = Edges::symmetric(8.0, 16.0);
+assert_eq!(margin.left, 8.0);
+assert_eq!(margin.top, 16.0);
+```
+
+### `Edges::xy(x, y)`
+
+Alias for [`symmetric`](#edgessymmetrichorizontal-vertical).
+
+## Methods
+
+### `size() -> Size`
+
+Returns the total size occupied by these edges as a `Size`. Width is `left + right`, height is `top + bottom`.
+
+### `horizontal() -> f32`
+
+Returns the combined left and right edge widths.
+
+### `vertical() -> f32`
+
+Returns the combined top and bottom edge widths.
+
+```rust
+let edges = Edges::new(10.0, 20.0, 30.0, 40.0);
+assert_eq!(edges.horizontal(), 60.0); // left + right
+assert_eq!(edges.vertical(), 40.0);   // top + bottom
+```
+
+### `is_uniform() -> bool`
+
+Returns `true` if the horizontal pair and vertical pair are each equal (`top == bottom` and `left == right`).
+
+### `is_zero() -> bool`
+
+Returns `true` if all edges are zero.
+
+## Traits
+
+### `From<f32>`
+
+Converts a scalar into uniform edges (all sides equal).
+
+```rust
+let edges: Edges = 10.0.into(); // all sides 10.0
+```
