@@ -3,6 +3,10 @@
 AuroraUI is a cross-platform desktop UI framework that treats performance as a
 first-class constraint — not an afterthought.
 
+## Platform
+
+- [App](App) - Application builder, windowing, and event loop
+
 ## Core
 
 - [Color](Color) - Color utilities and color schemes
