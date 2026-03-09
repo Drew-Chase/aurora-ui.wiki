@@ -72,11 +72,11 @@ assert_eq!(color.to_hex(), 0xff00ffff);
 
 ### `Display`
 
-Formats the color as a CSS-style `#rrggbb` hex string. Alpha is not included in the output.
+Formats the color as a CSS-style `#rrggbbaa` hex string.
 
 ```rust
 let color = Color::from_hex(0xff00ff);
-assert_eq!(format!("{}", color), "#ff00ff");
+assert_eq!(format!("{}", color), "#ff00ffff");
 ```
 
 ### `StringColor`
