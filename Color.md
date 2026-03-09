@@ -27,13 +27,13 @@ Creates a fully opaque color from RGB values. Alpha is set to 255.
 
 Creates a color from RGBA values.
 
-### `Color::from_hex(hex)`
+### `Color::from_hex(hex, has_alpha)`
 
-Creates a color from a hex integer. Values greater than `0xFFFFFF` are interpreted as RGBA (`0xRRGGBBAA`); otherwise as RGB (`0xRRGGBB`) with alpha defaulting to 255.
+Creates a color from a hex integer. When `has_alpha` is `true`, the value is interpreted as RGBA (`0xRRGGBBAA`); otherwise as RGB (`0xRRGGBB`) with alpha defaulting to 255.
 
 ```rust
-let color = Color::from_hex(0xff00ff);       // magenta, fully opaque
-let color = Color::from_hex(0xff00ff80);     // magenta, 50% transparent
+let color = Color::from_hex(0xff00ff, false);       // magenta, fully opaque
+let color = Color::from_hex(0xff00ff80, true);       // magenta, 50% transparent
 ```
 
 ### `Color::from_hsl(hue, saturation, lightness)`
@@ -68,6 +68,66 @@ let color = Color::from_rgb(255, 0, 255);
 assert_eq!(color.to_hex(), 0xff00ffff);
 ```
 
+### `to_rgb_u32() -> u32`
+
+Packs the color into a `u32` in `0x00RRGGBB` format. Alpha is discarded. This is the format expected by softbuffer.
+
+```rust
+let color = Color::from_rgb(255, 128, 0);
+assert_eq!(color.to_rgb_u32(), 0x00FF8000);
+```
+
+### `to_argb_u32() -> u32`
+
+Packs the color into a `u32` in `0xAARRGGBB` format. Common in Direct2D, GDI+, and Windows-native APIs.
+
+```rust
+let color = Color::from_rgba(255, 128, 0, 200);
+assert_eq!(color.to_argb_u32(), 0xC8FF8000);
+```
+
+### `to_abgr_u32() -> u32`
+
+Packs the color into a `u32` in `0xAABBGGRR` format. Common in OpenGL, Vulkan, and other GPU APIs that expect little-endian RGBA byte order.
+
+```rust
+let color = Color::from_rgb(255, 0, 0);
+assert_eq!(color.to_argb_u32(), 0xFFFF0000); // ARGB: red in bits 16–23
+assert_eq!(color.to_abgr_u32(), 0xFF0000FF); // ABGR: red in bits 0–7
+```
+
+### `to_array() -> [f32; 4]`
+
+Converts the color to a normalized `[r, g, b, a]` array with values in 0.0–1.0.
+
+```rust
+let color = Color::from_rgba(255, 128, 0, 255);
+let arr = color.to_array(); // [1.0, 0.502, 0.0, 1.0]
+```
+
+### `lerp(&self, other, time) -> Color`
+
+Linearly interpolates between two colors. `time` is clamped to 0.0–1.0.
+
+```rust
+let black = Color::from_rgb(0, 0, 0);
+let white = Color::from_rgb(255, 255, 255);
+let grey = black.lerp(&white, 0.5); // (128, 128, 128)
+```
+
+### `Color::lerp_many(colors, time) -> Color`
+
+Interpolates across a sequence of colors. `time` (0.0–1.0) is distributed evenly across adjacent color pairs.
+
+```rust
+let red = Color::from_rgb(255, 0, 0);
+let green = Color::from_rgb(0, 255, 0);
+let blue = Color::from_rgb(0, 0, 255);
+
+let color = Color::lerp_many(&[red, green, blue], 0.5); // green
+let color = Color::lerp_many(&[red, green, blue], 0.25); // between red and green
+```
+
 ## Traits
 
 ### `Display`
@@ -79,17 +139,17 @@ let color = Color::from_hex(0xff00ff);
 assert_eq!(format!("{}", color), "#ff00ffff");
 ```
 
-### `StringColor`
+### `IntoColor`
 
-A trait for converting hex strings (without a leading `#`) into `Color` values. Implemented for both `String` and `&str`.
+A trait for converting hex strings (without a leading `#`) into `Color` values. Implemented for both `String` and `&str`. The `has_alpha` parameter controls whether the string is parsed as RGBA or RGB.
 
 Returns black (`#000000`) if the string is not valid hex.
 
 ```rust
-use aurora_ui::color::StringColor;
+use aurora_ui::color::IntoColor;
 
-let color = "ff00ff".color();       // &str
-let color = "00ff00".to_string().color();  // String
+let color = "ff00ff".color(false);              // &str, RGB
+let color = "00ff0080".to_string().color(true); // String, RGBA
 ```
 
 ## Macros
@@ -102,13 +162,28 @@ Shorthand macros are available for each constructor:
 | `rgba!(r, g, b, a)` | `Color::from_rgba(r, g, b, a)` |
 | `hsl!(h, s, l)`     | `Color::from_hsl(h, s, l)`     |
 | `hsla!(h, s, l, a)` | `Color::from_hsla(h, s, l, a)` |
+| `lerp!(t, c1, c2, ...)` | `Color::lerp_many(&[c1, c2, ...], t)` |
 
 ```rust
 use aurora_ui::color::Color;
-use aurora_ui::{rgb, rgba, hsl, hsla};
+use aurora_ui::{rgb, rgba, hsl, hsla, lerp};
 
 let magenta = rgb!(255, 0, 255);
 let semi = rgba!(255, 0, 255, 128);
 let red = hsl!(0, 1.0f32, 0.5f32);
 let faded = hsla!(120, 1.0f32, 0.5f32, 0.5f32);
+```
+
+The `lerp!` macro accepts any number of colors and a time value:
+
+```rust
+use aurora_ui::color::{Color, IntoColor};
+use aurora_ui::lerp;
+
+let color1 = "ff00ff".color(false);
+let color2 = "cc00ff".color(false);
+let color3 = "08ff00".color(false);
+let color4 = "000000".color(false);
+
+let blended = lerp!(0.5, color1, color2, color3, color4);
 ```
