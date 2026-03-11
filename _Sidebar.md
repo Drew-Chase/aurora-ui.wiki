@@ -18,3 +18,11 @@ first-class constraint — not an afterthought.
 - [Size](Size) - Size geometry
 - [Edges](Edges) - Edge insets (padding, margins, borders)
 - [Corners](Corners) - Corner radii for rounded rectangles
+
+## GPU
+
+- [GpuContext](GpuContext) - GPU surface abstraction and backends
+
+## Render
+
+- [Canvas](Canvas) - 2D drawing API
