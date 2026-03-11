@@ -11,7 +11,9 @@ App::new()
     .title("Hello, Aurora")
     .size((800, 600))
     .run(|window, frame| {
-        println!("Frame: {:?}", frame);
+        window.draw(|canvas| {
+            // draw with canvas
+        });
     })
     .expect("Failed to start application");
 ```
@@ -26,6 +28,7 @@ pub struct App {
     pub resizable: bool,
     pub decorations: bool,
     pub custom_titlebar: bool,
+    pub background_color: Color,
 }
 ```
 
@@ -39,6 +42,7 @@ pub struct App {
 | `resizable` | `true` |
 | `decorations` | `true` |
 | `custom_titlebar` | `false` |
+| `background_color` | `Color::WHITE` |
 
 ### Constructors
 
@@ -78,48 +82,82 @@ Enables or disables OS window decorations (title bar, borders). This is a no-op 
 
 Enables a custom (chromeless) titlebar. When enabled, OS decorations are automatically disabled.
 
-### `run(on_render) -> Result<ExitCode, AppError>`
+#### `background_color(color)`
+
+Sets the background color used to clear the window before each frame. Accepts anything that implements `Into<Color>`. Defaults to `Color::WHITE`.
+
+### `run(on_render) -> Result<(), AppError>`
 
 Opens the window and enters the event loop. The `on_render` callback is invoked on every redraw with an [`AppWindow`](#appwindow) reference and the current [`FrameInfo`](#frameinfo).
 
-Returns `ExitCode::SUCCESS` on clean shutdown, or an `AppError` on failure.
+The window is automatically cleared to `background_color` before each callback invocation, and `present()` is called after it returns.
 
 ```rust
 App::new()
     .title("My App")
     .size((1280, 720))
     .min_size((400, 300))
+    .background_color(Color::from_rgb(30, 30, 30))
     .run(|window, frame| {
-        // rendering logic
+        window.draw(|canvas| {
+            // draw shapes on canvas
+        });
     })
     .expect("Failed to run app");
 ```
 
 ## AppWindow
 
-Handle to the underlying OS window, provided to the render callback.
+Handle to the underlying OS window and GPU context, provided to the render callback.
 
-### Methods
+### Query Methods
 
 #### `inner_size() -> Size`
 
 Returns the inner (client-area) size in logical pixels.
 
-#### `physical_size() -> Size`
+#### `outer_size() -> Size`
 
-Returns the outer size (including decorations) in logical pixels.
+Returns the outer size (including decorations) in physical pixels.
 
-#### `scale_factor() -> f32`
+#### `scale_factor() -> f64`
 
 Returns the display scale factor (e.g. `2.0` on Retina/HiDPI displays).
-
-#### `request_redraw()`
-
-Requests that the window be redrawn on the next frame.
 
 #### `window_handle() -> Arc<winit::window::Window>`
 
 Returns a shared reference to the underlying `winit` window. Useful for platform-specific integrations or passing to rendering backends.
+
+### Rendering Methods
+
+#### `draw(f)`
+
+Creates a [`Canvas`](Canvas) from the GPU buffer and passes it to the closure. This is the primary way to draw content.
+
+```rust
+window.draw(|canvas| {
+    canvas.fill_rect(
+        Rect::new(10.0, 10.0, 110.0, 60.0),
+        Color::from_rgb(255, 0, 0),
+    );
+});
+```
+
+#### `clear(color)`
+
+Clears the GPU buffer to the given color. Called automatically before each frame with the app's `background_color`.
+
+#### `buffer_mut() -> &mut [u32]`
+
+Returns a mutable reference to the raw pixel buffer. Prefer `draw()` for most use cases.
+
+#### `present()`
+
+Copies the buffer to the display surface. Called automatically after each frame callback.
+
+#### `request_redraw()`
+
+Requests that the window be redrawn on the next frame.
 
 ## FrameInfo
 
@@ -129,7 +167,7 @@ Per-frame information passed to the render callback.
 pub struct FrameInfo {
     pub width: u32,
     pub height: u32,
-    pub scale_factor: f32,
+    pub scale_factor: f64,
 }
 ```
 
@@ -147,6 +185,7 @@ Errors that can occur when creating or running an application window.
 pub enum AppError {
     WindowCreationFailed(String),
     EventLoopFailed(String),
+    GpuInitializationError(String),
 }
 ```
 
@@ -154,5 +193,6 @@ pub enum AppError {
 |---|---|
 | `WindowCreationFailed` | The OS refused to create the window |
 | `EventLoopFailed` | The event loop encountered a fatal error |
+| `GpuInitializationError` | The GPU backend could not be initialized |
 
 `AppError` implements `Display`, `Debug`, and `Error`. It converts automatically from `winit::error::OsError` and `winit::error::EventLoopError`.
