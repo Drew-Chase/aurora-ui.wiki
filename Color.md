@@ -1,6 +1,6 @@
 # Color
 
-The `Color` struct represents an RGBA color with 8-bit channels. It lives in the `aurora_ui::color` module.
+The `Color` struct represents an RGBA color with 8-bit channels. It lives in the `aurora_core::color` module.
 
 ## Struct
 
@@ -13,11 +13,24 @@ pub struct Color {
 }
 ```
 
+## Constants
+
+Named color constants for common values:
+
+| Constant | Value |
+|---|---|
+| `Color::BLACK` | `(0, 0, 0, 255)` |
+| `Color::WHITE` | `(255, 255, 255, 255)` |
+| `Color::RED` | `(255, 0, 0, 255)` |
+| `Color::GREEN` | `(0, 255, 0, 255)` |
+| `Color::BLUE` | `(0, 0, 255, 255)` |
+| `Color::TRANSPARENT` | `(0, 0, 0, 0)` |
+
 ## Constructors
 
 ### `Color::new(red, green, blue, alpha)`
 
-Creates a color from individual RGBA channel values (0–255).
+Creates a color from individual RGBA channel values (0–255). This is a `const fn`, so it can be used in constant expressions.
 
 ### `Color::from_rgb(red, green, blue)`
 
@@ -135,7 +148,7 @@ let color = Color::lerp_many(&[red, green, blue], 0.25); // between red and gree
 Formats the color as a CSS-style `#rrggbbaa` hex string.
 
 ```rust
-let color = Color::from_hex(0xff00ff);
+let color = Color::from_hex(0xff00ff, false);
 assert_eq!(format!("{}", color), "#ff00ffff");
 ```
 
@@ -146,7 +159,7 @@ A trait for converting hex strings (without a leading `#`) into `Color` values. 
 Returns black (`#000000`) if the string is not valid hex.
 
 ```rust
-use aurora_ui::color::IntoColor;
+use aurora_core::color::IntoColor;
 
 let color = "ff00ff".color(false);              // &str, RGB
 let color = "00ff0080".to_string().color(true); // String, RGBA
@@ -165,8 +178,8 @@ Shorthand macros are available for each constructor:
 | `lerp!(t, c1, c2, ...)` | `Color::lerp_many(&[c1, c2, ...], t)` |
 
 ```rust
-use aurora_ui::color::Color;
-use aurora_ui::{rgb, rgba, hsl, hsla, lerp};
+use aurora_core::color::Color;
+use aurora_core::{rgb, rgba, hsl, hsla, lerp};
 
 let magenta = rgb!(255, 0, 255);
 let semi = rgba!(255, 0, 255, 128);
@@ -177,8 +190,8 @@ let faded = hsla!(120, 1.0f32, 0.5f32, 0.5f32);
 The `lerp!` macro accepts any number of colors and a time value:
 
 ```rust
-use aurora_ui::color::{Color, IntoColor};
-use aurora_ui::lerp;
+use aurora_core::color::{Color, IntoColor};
+use aurora_core::lerp;
 
 let color1 = "ff00ff".color(false);
 let color2 = "cc00ff".color(false);
