@@ -23,6 +23,12 @@ first-class constraint — not an afterthought.
 
 - [GpuContext](GpuContext) - GPU surface abstraction and backends
 
+## Text
+
+- [FontManager](FontManager) - Font loading and management
+- [TextLayout](TextLayout) - Text shaping, measurement, and rendering
+- [Text](Text) - Text widget
+
 ## Render
 
 - [Canvas](Canvas) - 2D drawing API
