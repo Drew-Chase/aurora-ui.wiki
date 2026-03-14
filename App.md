@@ -5,14 +5,17 @@ The `aurora_platform` crate provides cross-platform windowing, native window han
 ## Quick Start
 
 ```rust
-use aurora_platform::app::App;
+use aurora_ui::prelude::*;
 
 App::new()
     .title("Hello, Aurora")
     .size((800, 600))
     .run(|window, frame| {
         window.draw(|canvas| {
-            // draw with canvas
+            canvas.fill_rect(
+                Rect::new(10.0, 10.0, 110.0, 60.0),
+                Color::from_rgb(255, 0, 0),
+            );
         });
     })
     .expect("Failed to start application");
@@ -28,7 +31,14 @@ pub struct App {
     pub resizable: bool,
     pub decorations: bool,
     pub custom_titlebar: bool,
+    pub position: Option<WindowPosition>,
+    pub monitor: WindowMonitor,
     pub background_color: Color,
+    pub use_system_font: bool,
+    #[cfg(feature = "text")]
+    pub font_options: FontOptions,
+    #[cfg(feature = "text")]
+    pub fonts: Vec<&'static [u8]>,
 }
 ```
 
@@ -42,7 +52,12 @@ pub struct App {
 | `resizable` | `true` |
 | `decorations` | `true` |
 | `custom_titlebar` | `false` |
+| `position` | `None` (OS chooses) |
+| `monitor` | `WindowMonitor::Primary` |
 | `background_color` | `Color::WHITE` |
+| `use_system_font` | `false` |
+| `font_options` | All fields `None` (`text` feature) |
+| `fonts` | Empty (`text` feature) |
 
 ### Constructors
 
@@ -82,9 +97,54 @@ Enables or disables OS window decorations (title bar, borders). This is a no-op 
 
 Enables a custom (chromeless) titlebar. When enabled, OS decorations are automatically disabled.
 
+#### `position(position)`
+
+Sets the initial window position. Accepts a [`WindowPosition`](#windowposition) value.
+
+```rust
+App::new().position(WindowPosition::Center)
+App::new().position(WindowPosition::At(Point::new(100.0, 200.0)))
+```
+
+#### `monitor(monitor)`
+
+Selects which monitor to place the window on. Accepts a [`WindowMonitor`](#windowmonitor) value.
+
+```rust
+App::new().monitor(WindowMonitor::Primary)
+App::new().monitor(WindowMonitor::Active)
+App::new().monitor(WindowMonitor::Index(1))
+```
+
+#### `use_system_fonts()`
+
+Enables system font discovery. The font manager will load fonts from system font directories.
+
+#### `set_use_system_font(use_system_font)`
+
+Same as `use_system_fonts()` but accepts a `bool`.
+
 #### `background_color(color)`
 
 Sets the background color used to clear the window before each frame. Accepts anything that implements `Into<Color>`. Defaults to `Color::WHITE`.
+
+#### `font_options(font_options)` *(text feature)*
+
+Sets global font defaults. Individual widgets can override these, and unset fields in widget `FontOptions` will inherit from these defaults via `resolve()`.
+
+```rust
+App::new().font_options(FontOptions::new().family("Roboto").size(16.0))
+```
+
+#### `font(bytes)` *(text feature)*
+
+Registers embedded font bytes. Call multiple times to register multiple fonts. Accepts `&'static [u8]` (typically from `include_bytes!`).
+
+```rust
+App::new()
+    .font(include_bytes!("Roboto-Regular.ttf"))
+    .font(include_bytes!("Roboto-Bold.ttf"))
+```
 
 ### `run(on_render) -> Result<(), AppError>`
 
@@ -99,12 +159,47 @@ App::new()
     .min_size((400, 300))
     .background_color(Color::from_rgb(30, 30, 30))
     .run(|window, frame| {
-        window.draw(|canvas| {
-            // draw shapes on canvas
-        });
+        window.root(
+            col!()
+                .child(Text::new("Hello").font_size(24.0)),
+        );
     })
     .expect("Failed to run app");
 ```
+
+## WindowPosition
+
+Specifies the initial position of the window.
+
+```rust
+pub enum WindowPosition {
+    Center,
+    At(Point),
+}
+```
+
+| Variant | Description |
+|---|---|
+| `Center` | Center the window on the selected monitor |
+| `At(Point)` | Position the window at a specific screen coordinate |
+
+## WindowMonitor
+
+Selects which monitor to place the window on.
+
+```rust
+pub enum WindowMonitor {
+    Primary,    // default
+    Active,
+    Index(usize),
+}
+```
+
+| Variant | Description |
+|---|---|
+| `Primary` | Use the primary monitor (default) |
+| `Active` | Use the monitor with the currently focused window |
+| `Index(usize)` | Use a specific monitor by index |
 
 ## AppWindow
 
@@ -130,9 +225,20 @@ Returns a shared reference to the underlying `winit` window. Useful for platform
 
 ### Rendering Methods
 
+#### `root(widget)`
+
+Sets the root widget tree. The widget is laid out and painted each frame. This is the primary way to build a widget-based UI.
+
+```rust
+window.root(
+    col!()
+        .child(Text::new("Hello").font_size(24.0)),
+);
+```
+
 #### `draw(f)`
 
-Creates a [`Canvas`](Canvas) from the GPU buffer and passes it to the closure. This is the primary way to draw content.
+Creates a [`Canvas`](Canvas) from the GPU buffer and passes it to the closure. Use this for direct drawing without the widget system.
 
 ```rust
 window.draw(|canvas| {
@@ -143,13 +249,21 @@ window.draw(|canvas| {
 });
 ```
 
+#### `font_manager() -> &mut FontManager` *(text feature)*
+
+Returns a mutable reference to the [`FontManager`](FontManager) for direct text operations.
+
+#### `render_text(layout, x, y)` *(text feature)*
+
+Renders a [`TextLayout`](TextLayout) directly to the window buffer at the given pixel coordinates.
+
 #### `clear(color)`
 
 Clears the GPU buffer to the given color. Called automatically before each frame with the app's `background_color`.
 
 #### `buffer_mut() -> &mut [u32]`
 
-Returns a mutable reference to the raw pixel buffer. Prefer `draw()` for most use cases.
+Returns a mutable reference to the raw pixel buffer. Prefer `draw()` or `root()` for most use cases.
 
 #### `present()`
 

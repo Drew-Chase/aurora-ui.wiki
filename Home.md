@@ -1,1 +1,66 @@
-Welcome to the aurora-ui wiki!
+# AuroraUI
+
+AuroraUI is a cross-platform desktop UI framework for Rust that treats performance as a first-class constraint. Every subsystem — text rendering, widgets, animation, accessibility — is behind a feature gate. You pay only for what you use, in both binary size and startup time.
+
+## Feature-Gated Philosophy
+
+An app that only draws rectangles should not ship a font shaper. Text rendering alone adds ~1.5 MB (font shaping via rustybuzz), so it's behind the `text` feature flag. The `software` backend (softbuffer) is the default and only currently implemented rendering backend.
+
+| Feature    | What it adds                                            |
+|------------|---------------------------------------------------------|
+| `software` | CPU software rendering via softbuffer (default)         |
+| `text`     | Font loading, shaping, text widgets, buttons            |
+
+## Quick Start
+
+```rust
+use aurora_ui::prelude::*;
+
+fn main() {
+    App::new()
+        .title("Hello, Aurora")
+        .size((400, 300))
+        .font(include_bytes!("Roboto-Regular.ttf"))
+        .run(|window, _frame| {
+            window.root(
+                col!()
+                    .spacing(10.0)
+                    .align(Align::Center)
+                    .justify(Justify::Center)
+                    .child(Text::new("Hello, world!").font_size(24.0)),
+            );
+        })
+        .expect("Failed to run app");
+}
+```
+
+## Documentation
+
+### Platform
+
+- [App](App) — Application builder, windowing, and event loop
+
+### Core
+
+- [Color](Color) — Color utilities and color schemes
+- [Rect](Rect), [Point](Point), [Size](Size) — Geometry primitives
+- [Edges](Edges) — Edge insets (padding, margins, borders)
+- [Corners](Corners) — Corner radii for rounded rectangles
+
+### GPU
+
+- [GpuContext](GpuContext) — GPU surface abstraction and backends
+
+### Render
+
+- [Canvas](Canvas) — 2D drawing API
+
+### Text
+
+- [FontManager](FontManager) — Font loading and management
+- [TextLayout](TextLayout) — Text shaping, measurement, and rendering
+- [Text](Text) — Text widget
+
+### Widgets
+
+- [Composite](Composite) — Stateful composite widgets
