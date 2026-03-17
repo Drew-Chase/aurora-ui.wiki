@@ -63,4 +63,5 @@ fn main() {
 
 ### Widgets
 
+- [Layout](Layout) — Column, Row, Stack, Positioned
 - [Composite](Composite) — Stateful composite widgets

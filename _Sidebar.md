@@ -35,4 +35,5 @@ first-class constraint — not an afterthought.
 
 ## Widgets
 
+- [Layout](Layout) - Column, Row, Stack, Positioned
 - [Composite](Composite) - Stateful composite widgets
