@@ -10,6 +10,7 @@ An app that only draws rectangles should not ship a font shaper. Text rendering 
 |------------|---------------------------------------------------------|
 | `software` | CPU software rendering via softbuffer (default)         |
 | `text`     | Font loading, shaping, text widgets, buttons            |
+| `image`    | PNG/JPEG decoding and Image widget                      |
 
 ## Quick Start
 
@@ -65,4 +66,5 @@ fn main() {
 
 - [Layout](Layout) — Column, Row, Stack, Positioned
 - [ScrollView](ScrollView) — Scrollable viewport with scrollbar
+- [Image](Image) — Raster image display (PNG, JPEG)
 - [Composite](Composite) — Stateful composite widgets

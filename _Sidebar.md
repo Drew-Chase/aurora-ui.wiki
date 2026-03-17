@@ -37,4 +37,5 @@ first-class constraint — not an afterthought.
 
 - [Layout](Layout) - Column, Row, Stack, Positioned
 - [ScrollView](ScrollView) - Scrollable viewport with scrollbar
+- [Image](Image) - Raster image display (PNG, JPEG)
 - [Composite](Composite) - Stateful composite widgets
