@@ -36,4 +36,5 @@ first-class constraint — not an afterthought.
 ## Widgets
 
 - [Layout](Layout) - Column, Row, Stack, Positioned
+- [ScrollView](ScrollView) - Scrollable viewport with scrollbar
 - [Composite](Composite) - Stateful composite widgets

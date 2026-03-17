@@ -64,4 +64,5 @@ fn main() {
 ### Widgets
 
 - [Layout](Layout) — Column, Row, Stack, Positioned
+- [ScrollView](ScrollView) — Scrollable viewport with scrollbar
 - [Composite](Composite) — Stateful composite widgets

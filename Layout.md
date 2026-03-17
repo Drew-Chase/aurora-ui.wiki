@@ -10,12 +10,15 @@ The `aurora_widgets::layout` module provides layout containers for arranging chi
 | `Row` | Stack children horizontally (left to right) |
 | `Stack` | Layer children on top of each other (z-order) |
 | `Positioned` | Place a child at an exact coordinate (absolute/fixed) |
+| `ScrollView` | Scroll through content taller than the viewport |
 
 **Column and Row** are your primary layout tools. Use them for any linear arrangement of widgets — forms, toolbars, lists, sidebars.
 
 **Stack** is for overlapping content: floating badges, overlays, layered decorations. Children paint in order, so the last child renders on top.
 
 **Positioned** is for breaking out of normal flow. Wrap a child in `Positioned::fixed(...)` to pin it relative to the window, or `Positioned::absolute(...)` to pin it relative to its parent. Use inside a `Stack`.
+
+**ScrollView** is for content that overflows its container. It clips the child to a viewport, offsets it by the scroll amount, and shows a draggable scrollbar. See the dedicated [ScrollView](ScrollView) page for full documentation.
 
 ## Justify and Align
 
