@@ -11,6 +11,7 @@ An app that only draws rectangles should not ship a font shaper. Text rendering 
 | `software` | CPU software rendering via softbuffer (default)         |
 | `text`     | Font loading, shaping, text widgets, buttons            |
 | `image`    | PNG/JPEG decoding and Image widget                      |
+| `svg`      | SVG parsing, rasterization, and Svg widget               |
 
 ## Quick Start
 

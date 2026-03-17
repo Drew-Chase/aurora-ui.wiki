@@ -127,6 +127,65 @@ fn main() {
 }
 ```
 
-## SVG Support (Planned)
+## SVG Support
 
-SVG rendering via `resvg` is implemented but currently disabled due to an upstream `resvg`/`rgb` crate compatibility issue. The `SvgData` and `Svg` widget source files are in place and will be enabled when `resvg` publishes a fix. The feature will be gated behind `svg`.
+The `svg` feature adds SVG rendering via `usvg` (parser) + `tiny-skia` (rasterizer).
+
+```toml
+aurora_ui = { path = "...", features = ["software", "svg"] }
+```
+
+### SvgData
+
+A parsed SVG document. Parse once, rasterize at any size.
+
+```rust
+use aurora_render::svg_data::SvgData;
+
+let svg = SvgData::from_bytes(include_bytes!("icon.svg")).unwrap();
+let rgba = svg.render(64, 64); // RGBA pixels at 64x64
+```
+
+| Method | Description |
+|---|---|
+| `SvgData::from_bytes(bytes)` | Parse an SVG from raw bytes |
+| `size() -> (f32, f32)` | Intrinsic viewBox dimensions |
+| `render(width, height) -> Vec<u8>` | Rasterize to RGBA at the given size |
+
+### Svg Widget
+
+Displays an SVG, rasterized at layout size. Cached — only re-rasterizes when the size changes.
+
+```rust
+use std::sync::Arc;
+use aurora_render::svg_data::SvgData;
+use aurora_widgets::svg_widget::Svg;
+
+let data = Arc::new(SvgData::from_bytes(include_bytes!("icon.svg")).unwrap());
+
+Svg::new(data)
+    .width(48.0)
+    .height(48.0)
+```
+
+| Method | Description |
+|---|---|
+| `width(f32)` | Fixed width in pixels |
+| `height(f32)` | Fixed height in pixels |
+
+### Supported SVG Features
+
+| Feature | Status |
+|---|---|
+| Solid color fills/strokes | Supported |
+| Linear gradients | Supported |
+| Radial gradients | Supported |
+| Path commands (move, line, quad, cubic, close) | Supported |
+| Transforms (translate, scale, rotate, skew) | Supported |
+| Stroke properties (width, cap, join, miter) | Supported |
+| Fill rules (NonZero, EvenOdd) | Supported |
+| Anti-aliasing | Supported |
+| Patterns | Not supported |
+| Embedded images | Not supported |
+| Text nodes | Not supported |
+| Filter effects (blur, drop-shadow) | Not supported |
