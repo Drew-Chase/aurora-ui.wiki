@@ -37,5 +37,10 @@ first-class constraint — not an afterthought.
 
 - [Layout](Layout) - Column, Row, Stack, Positioned
 - [ScrollView](ScrollView) - Scrollable viewport with scrollbar
+- [Button](Button) - Styled button with any child content
 - [Image](Image) - Raster image display (PNG, JPEG)
-- [Composite](Composite) - Stateful composite widgets
+- [Composite](Composite) - Stateful composites & `#[composite_widget]`
+
+## Integrations
+
+- [Iconify](Iconify) - Compile-time icons from iconify.design
