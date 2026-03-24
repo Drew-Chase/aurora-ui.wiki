@@ -44,3 +44,4 @@ first-class constraint — not an afterthought.
 ## Integrations
 
 - [Iconify](Iconify) - Compile-time icons from iconify.design
+- [Fonts](Fonts) - Compile-time Google Fonts embedding

@@ -74,3 +74,4 @@ fn main() {
 ### Integrations
 
 - [Iconify](Iconify) — Compile-time icon embedding from iconify.design
+- [Fonts](Fonts) — Compile-time Google Fonts embedding
