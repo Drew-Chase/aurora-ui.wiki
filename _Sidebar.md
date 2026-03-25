@@ -41,6 +41,10 @@ first-class constraint — not an afterthought.
 - [Image](Image) - Raster image display (PNG, JPEG)
 - [Composite](Composite) - Stateful composites & `#[composite_widget]`
 
+## Animation
+
+- [Animation](Animation) - Tweens, easing, keyframes, timelines, and presets
+
 ## Integrations
 
 - [Iconify](Iconify) - Compile-time icons from iconify.design

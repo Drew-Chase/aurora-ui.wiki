@@ -12,6 +12,7 @@ An app that only draws rectangles should not ship a font shaper. Text rendering 
 | `text`     | Font loading, shaping, text widgets, buttons            |
 | `image`    | PNG/JPEG decoding and Image widget                      |
 | `svg`      | SVG parsing, rasterization, and Svg widget               |
+| `animate`  | Tweens, easing, keyframes, timelines, and presets        |
 
 ## Quick Start
 
@@ -70,6 +71,10 @@ fn main() {
 - [Button](Button) — Styled button with any child content
 - [Image](Image) — Raster image display (PNG, JPEG)
 - [Composite](Composite) — Stateful composite widgets and `#[composite_widget]` macro
+
+### Animation
+
+- [Animation](Animation) — Tweens, easing, keyframes, timelines, and presets
 
 ### Integrations
 
