@@ -4,11 +4,20 @@ AuroraUI is a cross-platform desktop UI framework for Rust that treats performan
 
 ## Feature-Gated Philosophy
 
-An app that only draws rectangles should not ship a font shaper. Text rendering alone adds ~1.5 MB (font shaping via rustybuzz), so it's behind the `text` feature flag. The `software` backend (softbuffer) is the default and only currently implemented rendering backend.
+An app that only draws rectangles should not ship a font shaper. Text rendering alone adds ~1.5 MB (font shaping via rustybuzz), so it's behind the `text` feature flag.
+
+### GPU Backends
+
+| Feature        | Backend                        | Binary impact | Best for                     |
+|----------------|--------------------------------|---------------|------------------------------|
+| `software`     | softbuffer (GDI/CPU)           | ~0 KB         | Smallest binary, no GPU      |
+| `opengl`       | glow (OpenGL 3.3)              | ~200 KB       | Fast startup, broad compat   |
+| `wgpu_backend` | wgpu (Vulkan/Metal/DX12)       | ~2 MB         | Best rendering, future-proof |
+
+### Content Features
 
 | Feature    | What it adds                                            |
 |------------|---------------------------------------------------------|
-| `software` | CPU software rendering via softbuffer (default)         |
 | `text`     | Font loading, shaping, text widgets, buttons            |
 | `image`    | PNG/JPEG decoding and Image widget                      |
 | `svg`      | SVG parsing, rasterization, and Svg widget               |
