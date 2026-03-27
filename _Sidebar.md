@@ -38,12 +38,31 @@ first-class constraint — not an afterthought.
 - [Layout](Layout) - Column, Row, Stack, Positioned
 - [ScrollView](ScrollView) - Scrollable viewport with scrollbar
 - [Button](Button) - Styled button with any child content
+- [BoxWidget](BoxWidget) - Colored rectangle container
+- [TextInput](TextInput) - Single-line text input
+- [TouchArea](TouchArea) - Invisible hit-testing region
+- [ContentSwitch](ContentSwitch) - Conditional child display
 - [Image](Image) - Raster image display (PNG, JPEG)
 - [Composite](Composite) - Stateful composites & `#[composite_widget]`
+
+## Components
+
+- [Display](Display) - Badge, Card, Alert, Progress, Spinner, Kbd, and more
+- [Forms](Forms) - Checkbox, Switch, Slider, RadioGroup, Tabs, Accordion, and more
+- [Overlays](Overlays) - Tooltip, Popover, Dialog, DropdownMenu, Select, Toast
+- [Data & Advanced](DataDisplay) - Table, Calendar, Combobox, Command, and more
+
+## Theme
+
+- [Theme](Theme) - Color profiles, slots, and runtime switching
 
 ## Animation
 
 - [Animation](Animation) - Tweens, easing, keyframes, timelines, and presets
+
+## Code
+
+- [Syntax](Syntax) - Syntax highlighting for 16+ languages
 
 ## Integrations
 
