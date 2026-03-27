@@ -64,6 +64,10 @@ first-class constraint — not an afterthought.
 
 - [Syntax](Syntax) - Syntax highlighting for 16+ languages
 
+## Accessibility
+
+- [Accessibility](Accessibility) - Screen reader support via AccessKit
+
 ## Integrations
 
 - [Iconify](Iconify) - Compile-time icons from iconify.design
