@@ -6,7 +6,7 @@ Backends implement this trait behind feature flags. The trait provides a retaine
 
 ## Trait
 
-```rust
+```rust,ignore
 pub trait GpuContext {
     fn resize(&mut self, width: u32, height: u32);
     fn size(&self) -> (u32, u32);
