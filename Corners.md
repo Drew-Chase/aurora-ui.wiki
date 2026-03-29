@@ -24,6 +24,7 @@ Creates corners from individual radii.
 Returns corners where all four radii share the same value.
 
 ```rust
+# use aurora_core::geometry::corners::Corners;
 let corners = Corners::all(8.0);
 ```
 
@@ -51,6 +52,7 @@ Most methods come in two variants:
 Sets both top-left and top-right radii.
 
 ```rust
+# use aurora_core::geometry::corners::Corners;
 let c = Corners::zero().top(12.0);
 // top_left: 12.0, top_right: 12.0, bottom_right: 0.0, bottom_left: 0.0
 ```
@@ -74,6 +76,7 @@ Sets all four radii.
 ### Chaining mutable calls
 
 ```rust
+# use aurora_core::geometry::corners::Corners;
 let mut c = Corners::zero();
 c.top_mut(8.0).left_mut(4.0);
 ```
@@ -101,5 +104,6 @@ Returns `true` if all radii are zero.
 Converts a scalar into uniform corners.
 
 ```rust
+# use aurora_core::geometry::corners::Corners;
 let corners: Corners = 8.0.into();
 ```

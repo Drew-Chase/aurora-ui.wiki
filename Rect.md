@@ -26,6 +26,9 @@ Creates a rectangle from explicit corner coordinates.
 Creates a rectangle from a `Point` origin and a `Size`.
 
 ```rust
+# use aurora_core::geometry::rect::Rect;
+# use aurora_core::geometry::point::Point;
+# use aurora_core::geometry::size::Size;
 let rect = Rect::from_origin_size(Point::new(10.0, 20.0), Size::new(100.0, 50.0));
 // x1: 10, y1: 20, x2: 110, y2: 70
 ```
@@ -67,6 +70,8 @@ These methods come in two variants: immutable (returns new `Rect`) and mutable (
 Shrinks the rectangle inward by the given `Edges`. The result is clamped so that `x2 >= x1` and `y2 >= y1`.
 
 ```rust
+# use aurora_core::geometry::rect::Rect;
+# use aurora_core::geometry::edges::Edges;
 let rect = Rect::new(0.0, 0.0, 100.0, 100.0);
 let edges = Edges::all(10.0);
 let inset = rect.inset(&edges);
@@ -88,6 +93,8 @@ Repositions the rectangle to the given origin, preserving its size.
 Offsets the rectangle by the given point.
 
 ```rust
+# use aurora_core::geometry::rect::Rect;
+# use aurora_core::geometry::point::Point;
 let rect = Rect::new(10.0, 10.0, 50.0, 50.0);
 let moved = rect.translate(&Point::new(5.0, -5.0));
 // x1: 15, y1: 5, x2: 55, y2: 45
@@ -136,6 +143,8 @@ Returns `true` if all four coordinates are equal.
 Extends the rectangle's bottom-right corner by the given size.
 
 ```rust
+# use aurora_core::geometry::rect::Rect;
+# use aurora_core::geometry::size::Size;
 let rect = Rect::new(0.0, 0.0, 50.0, 50.0);
 let bigger = rect + Size::new(10.0, 20.0);
 // x1: 0, y1: 0, x2: 60, y2: 70
@@ -146,5 +155,6 @@ let bigger = rect + Size::new(10.0, 20.0);
 Converts a tuple into a `Rect`.
 
 ```rust
+# use aurora_core::geometry::rect::Rect;
 let rect: Rect = (0.0, 0.0, 100.0, 50.0).into();
 ```

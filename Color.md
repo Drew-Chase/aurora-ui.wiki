@@ -45,6 +45,7 @@ Creates a color from RGBA values.
 Creates a color from a hex integer. When `has_alpha` is `true`, the value is interpreted as RGBA (`0xRRGGBBAA`); otherwise as RGB (`0xRRGGBB`) with alpha defaulting to 255.
 
 ```rust
+# use aurora_core::color::Color;
 let color = Color::from_hex(0xff00ff, false);       // magenta, fully opaque
 let color = Color::from_hex(0xff00ff80, true);       // magenta, 50% transparent
 ```
@@ -58,6 +59,7 @@ Creates a fully opaque color from HSL values. A convenience wrapper around `from
 - **lightness** — 0.0 (black) to 1.0 (white), clamped.
 
 ```rust
+# use aurora_core::color::Color;
 let red = Color::from_hsl(0, 1.0f32, 0.5f32);
 let green = Color::from_hsl(120, 1.0f32, 0.5f32);
 ```
@@ -67,6 +69,7 @@ let green = Color::from_hsl(120, 1.0f32, 0.5f32);
 Creates a color from HSLA values. Same as `from_hsl` but with an alpha parameter (0.0–1.0).
 
 ```rust
+# use aurora_core::color::Color;
 let semi_transparent_blue = Color::from_hsla(240, 1.0f32, 0.5f32, 0.5f32);
 ```
 
@@ -77,6 +80,7 @@ let semi_transparent_blue = Color::from_hsla(240, 1.0f32, 0.5f32, 0.5f32);
 Converts the color to a hex integer in RGBA format (`0xRRGGBBAA`).
 
 ```rust
+# use aurora_core::color::Color;
 let color = Color::from_rgb(255, 0, 255);
 assert_eq!(color.to_hex(), 0xff00ffff);
 ```
@@ -86,6 +90,7 @@ assert_eq!(color.to_hex(), 0xff00ffff);
 Packs the color into a `u32` in `0x00RRGGBB` format. Alpha is discarded. This is the format expected by softbuffer.
 
 ```rust
+# use aurora_core::color::Color;
 let color = Color::from_rgb(255, 128, 0);
 assert_eq!(color.to_rgb_u32(), 0x00FF8000);
 ```
@@ -95,6 +100,7 @@ assert_eq!(color.to_rgb_u32(), 0x00FF8000);
 Packs the color into a `u32` in `0xAARRGGBB` format. Common in Direct2D, GDI+, and Windows-native APIs.
 
 ```rust
+# use aurora_core::color::Color;
 let color = Color::from_rgba(255, 128, 0, 200);
 assert_eq!(color.to_argb_u32(), 0xC8FF8000);
 ```
@@ -104,6 +110,7 @@ assert_eq!(color.to_argb_u32(), 0xC8FF8000);
 Packs the color into a `u32` in `0xAABBGGRR` format. Common in OpenGL, Vulkan, and other GPU APIs that expect little-endian RGBA byte order.
 
 ```rust
+# use aurora_core::color::Color;
 let color = Color::from_rgb(255, 0, 0);
 assert_eq!(color.to_argb_u32(), 0xFFFF0000); // ARGB: red in bits 16–23
 assert_eq!(color.to_abgr_u32(), 0xFF0000FF); // ABGR: red in bits 0–7
@@ -114,6 +121,7 @@ assert_eq!(color.to_abgr_u32(), 0xFF0000FF); // ABGR: red in bits 0–7
 Converts the color to a normalized `[r, g, b, a]` array with values in 0.0–1.0.
 
 ```rust
+# use aurora_core::color::Color;
 let color = Color::from_rgba(255, 128, 0, 255);
 let arr = color.to_array(); // [1.0, 0.502, 0.0, 1.0]
 ```
@@ -123,6 +131,7 @@ let arr = color.to_array(); // [1.0, 0.502, 0.0, 1.0]
 Linearly interpolates between two colors. `time` is clamped to 0.0–1.0.
 
 ```rust
+# use aurora_core::color::Color;
 let black = Color::from_rgb(0, 0, 0);
 let white = Color::from_rgb(255, 255, 255);
 let grey = black.lerp(&white, 0.5); // (128, 128, 128)
@@ -133,6 +142,7 @@ let grey = black.lerp(&white, 0.5); // (128, 128, 128)
 Interpolates across a sequence of colors. `time` (0.0–1.0) is distributed evenly across adjacent color pairs.
 
 ```rust
+# use aurora_core::color::Color;
 let red = Color::from_rgb(255, 0, 0);
 let green = Color::from_rgb(0, 255, 0);
 let blue = Color::from_rgb(0, 0, 255);
@@ -148,6 +158,7 @@ let color = Color::lerp_many(&[red, green, blue], 0.25); // between red and gree
 Formats the color as a CSS-style `#rrggbbaa` hex string.
 
 ```rust
+# use aurora_core::color::Color;
 let color = Color::from_hex(0xff00ff, false);
 assert_eq!(format!("{}", color), "#ff00ffff");
 ```

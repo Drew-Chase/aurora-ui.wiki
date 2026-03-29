@@ -28,6 +28,7 @@ Returns edges where all sides are zero.
 Returns edges where all four sides share the same value.
 
 ```rust
+# use aurora_core::geometry::edges::Edges;
 let padding = Edges::all(10.0);
 ```
 
@@ -36,6 +37,7 @@ let padding = Edges::all(10.0);
 Returns edges with symmetric horizontal and vertical values. `horizontal` is applied to left and right; `vertical` is applied to top and bottom.
 
 ```rust
+# use aurora_core::geometry::edges::Edges;
 let margin = Edges::symmetric(8.0, 16.0);
 assert_eq!(margin.left, 8.0);
 assert_eq!(margin.top, 16.0);
@@ -60,6 +62,7 @@ Returns the combined left and right edge widths.
 Returns the combined top and bottom edge widths.
 
 ```rust
+# use aurora_core::geometry::edges::Edges;
 let edges = Edges::new(10.0, 20.0, 30.0, 40.0);
 assert_eq!(edges.horizontal(), 60.0); // left + right
 assert_eq!(edges.vertical(), 40.0);   // top + bottom
@@ -80,5 +83,6 @@ Returns `true` if all edges are zero.
 Converts a scalar into uniform edges (all sides equal).
 
 ```rust
+# use aurora_core::geometry::edges::Edges;
 let edges: Edges = 10.0.into(); // all sides 10.0
 ```

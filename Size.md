@@ -32,6 +32,7 @@ Returns `true` if both dimensions are zero.
 Returns `true` if this size can fully contain `other` (both width and height are greater than or equal).
 
 ```rust
+# use aurora_core::geometry::size::Size;
 let outer = Size::new(100.0, 100.0);
 let inner = Size::new(50.0, 50.0);
 assert!(outer.contains(&inner));
@@ -42,6 +43,7 @@ assert!(outer.contains(&inner));
 Returns the area (`width * height`).
 
 ```rust
+# use aurora_core::geometry::size::Size;
 let size = Size::new(800.0, 600.0);
 assert_eq!(size.area(), 480_000.0);
 ```
@@ -61,5 +63,6 @@ Returns `true` if `width` equals `height`.
 Converts a tuple into a `Size`.
 
 ```rust
+# use aurora_core::geometry::size::Size;
 let size: Size = (800.0, 600.0).into();
 ```

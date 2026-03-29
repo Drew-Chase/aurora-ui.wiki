@@ -18,6 +18,7 @@ pub struct Point {
 Creates a point from the given coordinates.
 
 ```rust
+# use aurora_core::geometry::point::Point;
 let p = Point::new(10.0, 20.0);
 ```
 
@@ -39,6 +40,7 @@ let p = Point::new(10.0, 20.0);
 `AddAssign` is available for `f32` and `(f32, f32)`. `SubAssign` is available for `f32`.
 
 ```rust
+# use aurora_core::geometry::point::Point;
 let a = Point::new(10.0, 20.0);
 let b = Point::new(5.0, 5.0);
 
@@ -52,5 +54,6 @@ let e = a + (1.0, 2.0); // Point { x: 11.0, y: 22.0 }
 Converts a tuple into a `Point`.
 
 ```rust
+# use aurora_core::geometry::point::Point;
 let p: Point = (10.0, 20.0).into();
 ```
