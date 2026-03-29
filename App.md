@@ -4,7 +4,7 @@ The `aurora_platform` crate provides cross-platform windowing, native window han
 
 ## Quick Start
 
-```rust
+```rust,ignore
 use aurora_ui::prelude::*;
 
 App::new()
@@ -23,7 +23,7 @@ App::new()
 
 ## App (Builder)
 
-```rust
+```rust,ignore
 pub struct App {
     pub title: String,
     pub size: Size,
@@ -101,7 +101,7 @@ Enables a custom (chromeless) titlebar. When enabled, OS decorations are automat
 
 Sets the initial window position. Accepts a [`WindowPosition`](#windowposition) value.
 
-```rust
+```rust,ignore
 App::new().position(WindowPosition::Center)
 App::new().position(WindowPosition::At(Point::new(100.0, 200.0)))
 ```
@@ -110,7 +110,7 @@ App::new().position(WindowPosition::At(Point::new(100.0, 200.0)))
 
 Selects which monitor to place the window on. Accepts a [`WindowMonitor`](#windowmonitor) value.
 
-```rust
+```rust,ignore
 App::new().monitor(WindowMonitor::Primary)
 App::new().monitor(WindowMonitor::Active)
 App::new().monitor(WindowMonitor::Index(1))
@@ -132,7 +132,7 @@ Sets the background color used to clear the window before each frame. Accepts an
 
 Sets global font defaults. Individual widgets can override these, and unset fields in widget `FontOptions` will inherit from these defaults via `resolve()`.
 
-```rust
+```rust,ignore
 App::new().font_options(FontOptions::new().family("Roboto").size(16.0))
 ```
 
@@ -140,7 +140,7 @@ App::new().font_options(FontOptions::new().family("Roboto").size(16.0))
 
 Registers embedded font bytes. Call multiple times to register multiple fonts. Accepts `&'static [u8]` (typically from `include_bytes!`).
 
-```rust
+```rust,ignore
 App::new()
     .font(include_bytes!("Roboto-Regular.ttf"))
     .font(include_bytes!("Roboto-Bold.ttf"))
@@ -152,7 +152,7 @@ Opens the window and enters the event loop. The `on_render` callback is invoked 
 
 The window is automatically cleared to `background_color` before each callback invocation, and `present()` is called after it returns.
 
-```rust
+```rust,ignore
 App::new()
     .title("My App")
     .size((1280, 720))
@@ -171,7 +171,7 @@ App::new()
 
 Specifies the initial position of the window.
 
-```rust
+```rust,ignore
 pub enum WindowPosition {
     Center,
     At(Point),
@@ -187,7 +187,7 @@ pub enum WindowPosition {
 
 Selects which monitor to place the window on.
 
-```rust
+```rust,ignore
 pub enum WindowMonitor {
     Primary,    // default
     Active,
@@ -229,7 +229,7 @@ Returns a shared reference to the underlying `winit` window. Useful for platform
 
 Sets the root widget tree. The widget is laid out and painted each frame. This is the primary way to build a widget-based UI.
 
-```rust
+```rust,ignore
 window.root(
     col!()
         .child(Text::new("Hello").font_size(24.0)),
@@ -240,7 +240,7 @@ window.root(
 
 Creates a [`Canvas`](Canvas) from the GPU buffer and passes it to the closure. Use this for direct drawing without the widget system.
 
-```rust
+```rust,ignore
 window.draw(|canvas| {
     canvas.fill_rect(
         Rect::new(10.0, 10.0, 110.0, 60.0),
@@ -277,7 +277,7 @@ Requests that the window be redrawn on the next frame.
 
 Per-frame information passed to the render callback.
 
-```rust
+```rust,ignore
 pub struct FrameInfo {
     pub width: u32,
     pub height: u32,
@@ -295,7 +295,7 @@ pub struct FrameInfo {
 
 Errors that can occur when creating or running an application window.
 
-```rust
+```rust,ignore
 pub enum AppError {
     WindowCreationFailed(String),
     EventLoopFailed(String),
