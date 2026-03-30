@@ -41,6 +41,7 @@ first-class constraint — not an afterthought.
 - [BoxWidget](BoxWidget) - Colored rectangle container
 - [TextInput](TextInput) - Single-line text input
 - [TouchArea](TouchArea) - Invisible hit-testing region
+- [Drag & Drop](DragDrop) - Draggable sources and drop zones
 - [ContentSwitch](ContentSwitch) - Conditional child display
 - [Image](Image) - Raster image display (PNG, JPEG)
 - [Composite](Composite) - Stateful composites & `#[composite_widget]`

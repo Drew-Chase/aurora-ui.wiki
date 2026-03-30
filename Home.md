@@ -80,6 +80,7 @@ fn main() {
 - [Button](Button) — Styled button with any child content
 - [Image](Image) — Raster image display (PNG, JPEG)
 - [Composite](Composite) — Stateful composite widgets and `#[composite_widget]` macro
+- [Drag & Drop](DragDrop) — Draggable widgets and drop zones
 
 ### Animation
 
