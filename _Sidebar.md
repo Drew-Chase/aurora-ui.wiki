@@ -6,6 +6,7 @@ first-class constraint — not an afterthought.
 ## Platform
 
 - [App](App) - Application builder, windowing, and event loop
+- [MultiWindow](MultiWindow) - Window spawning, modals, messaging
 
 ## Core
 
