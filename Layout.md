@@ -216,6 +216,54 @@ Stack::new()
     )
 ```
 
+## RTL Layout
+
+Aurora supports right-to-left (RTL) layout for languages like Arabic, Hebrew, and Urdu. The `TextDirection` enum in `aurora_core::direction` controls the inline flow direction.
+
+### How direction flows
+
+1. Set direction on the `App` builder: `App::new().text_direction(TextDirection::Rtl)` or use `App::new().system_locale()` (requires `i18n` feature) to auto-detect.
+2. The `LayoutCtx` carries a `direction` field that is passed to every `Widget::layout()` call.
+3. Layout containers read `ctx.direction` and adapt their behavior.
+
+### Row behavior in RTL
+
+- Children are placed **right-to-left** (first child at the right edge).
+- `Justify::Start` packs children against the **right** edge.
+- `Justify::End` packs children against the **left** edge.
+- `Justify::Center` and `Justify::SpaceBetween` are symmetric and behave identically.
+
+### Column behavior in RTL
+
+- The main axis (vertical) is **unchanged**.
+- Cross-axis alignment flips: `Align::Start` places children at the **right** edge, `Align::End` at the **left** edge.
+- `Align::Center` and `Align::Stretch` are unaffected.
+
+### Text alignment in RTL
+
+- `Align::Start` maps to `cosmic_text::Align::Right` (instead of Left).
+- `Align::End` maps to `cosmic_text::Align::Left` (instead of Right).
+- `Align::Center` is unchanged.
+
+### Example
+
+```rust,ignore
+use aurora_ui::prelude::*;
+
+App::new()
+    .text_direction(TextDirection::Rtl)
+    .run(|window, _| {
+        window.root(
+            row!()
+                .spacing(10.0)
+                .child(Text::new("First"))   // appears at right
+                .child(Text::new("Second"))  // appears left of first
+                .child(Text::new("Third"))   // appears at left
+        );
+    })
+    .unwrap();
+```
+
 ## Combining Layouts
 
 Layouts nest freely. A typical app structure:

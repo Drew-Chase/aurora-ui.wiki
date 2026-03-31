@@ -69,6 +69,10 @@ first-class constraint — not an afterthought.
 
 - [Accessibility](Accessibility) - Screen reader support via AccessKit
 
+## Internationalization
+
+- [i18n](i18n) - Locale detection, message formatting, RTL layout
+
 ## Integrations
 
 - [Iconify](Iconify) - Compile-time icons from iconify.design

@@ -124,6 +124,30 @@ Enables system font discovery. The font manager will load fonts from system font
 
 Same as `use_system_fonts()` but accepts a `bool`.
 
+#### `locale(tag)`
+
+Sets the BCP 47 locale tag (e.g. `"en-US"`, `"ar-SA"`, `"ja-JP"`). The locale is passed to the font system for locale-aware font fallback (e.g. CJK disambiguation).
+
+```rust,ignore
+App::new().locale("ja-JP")
+```
+
+#### `text_direction(direction)`
+
+Sets the text direction for layout (LTR or RTL). Controls how `Row` children are ordered, how `Align::Start`/`End` resolve in `Column`, and how text alignment maps to physical left/right. Defaults to `TextDirection::Ltr`.
+
+```rust,ignore
+App::new().text_direction(TextDirection::Rtl)
+```
+
+#### `system_locale()` *(i18n feature)*
+
+Detects the system locale and sets both `locale` and `text_direction` from it. Requires the `i18n` feature.
+
+```rust,ignore
+App::new().system_locale()
+```
+
 #### `background_color(color)`
 
 Sets the background color used to clear the window before each frame. Accepts anything that implements `Into<Color>`. Defaults to `Color::WHITE`.

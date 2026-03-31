@@ -76,6 +76,51 @@ Returns `true` if the horizontal pair and vertical pair are each equal (`top == 
 
 Returns `true` if all edges are zero.
 
+## Logical Properties (i18n / RTL)
+
+These methods resolve physical edges based on the current text direction (`TextDirection::Ltr` or `TextDirection::Rtl`). Use them to write direction-agnostic layout code.
+
+### `inline_start(direction) -> f32`
+
+Returns the inline-start edge: `left` in LTR, `right` in RTL.
+
+### `inline_end(direction) -> f32`
+
+Returns the inline-end edge: `right` in LTR, `left` in RTL.
+
+### `block_start() -> f32`
+
+Returns the block-start edge (always `top` in horizontal writing modes).
+
+### `block_end() -> f32`
+
+Returns the block-end edge (always `bottom` in horizontal writing modes).
+
+### `resolve(direction) -> Edges`
+
+Returns a copy with `left` and `right` swapped when direction is RTL. LTR returns the edges unchanged.
+
+```rust
+# use aurora_core::geometry::edges::Edges;
+# use aurora_core::direction::TextDirection;
+let padding = Edges::new(10.0, 20.0, 10.0, 40.0);
+let rtl = padding.resolve(TextDirection::Rtl);
+assert_eq!(rtl.left, 20.0);  // was right
+assert_eq!(rtl.right, 40.0); // was left
+```
+
+### `Edges::logical(block_start, inline_end, block_end, inline_start, direction)`
+
+Creates edges from logical values, resolving them to physical left/right based on direction.
+
+```rust
+# use aurora_core::geometry::edges::Edges;
+# use aurora_core::direction::TextDirection;
+let padding = Edges::logical(10.0, 20.0, 10.0, 40.0, TextDirection::Rtl);
+assert_eq!(padding.left, 20.0);   // inline_end in RTL
+assert_eq!(padding.right, 40.0);  // inline_start in RTL
+```
+
 ## Traits
 
 ### `From<f32>`

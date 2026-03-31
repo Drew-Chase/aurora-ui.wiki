@@ -24,6 +24,24 @@ Creates a new font manager with an empty font database. Equivalent to `FontManag
 let mut font_manager = FontManager::new();
 ```
 
+### `FontManager::new_with_locale(locale)`
+
+Creates a new font manager with a BCP 47 locale tag (e.g. `"en-US"`, `"ar-SA"`, `"ja-JP"`). The locale is passed to `cosmic_text::FontSystem` for locale-aware font fallback — for example, choosing Japanese vs Chinese variants of shared Han characters.
+
+```rust
+let mut fm = FontManager::new_with_locale("ja-JP");
+```
+
+### `FontManager::new_with_locale_and_system_db(locale)`
+
+Same as `new_with_locale` but also loads system fonts. Combines locale support with system font discovery.
+
+```rust
+let mut fm = FontManager::new_with_locale_and_system_db("ar-SA");
+```
+
+When using `App::locale("ja-JP")`, the platform automatically calls `new_with_locale` or `new_with_locale_and_system_db` based on the `use_system_font` setting.
+
 ## Methods
 
 ### `load(path) -> Result<(), FontError>`
