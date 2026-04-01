@@ -43,6 +43,7 @@ first-class constraint — not an afterthought.
 - [Layout](Layout) - Column, Row, Stack, Positioned
 - [ScrollView](ScrollView) - Scrollable viewport with scrollbar
 - [VirtualList](VirtualList) - Virtualized list for large datasets
+- [AutoComplete](AutoComplete) - Text input with suggestion dropdown
 - [Button](Button) - Styled button with any child content
 - [BoxWidget](BoxWidget) - Colored rectangle container
 - [TextInput](TextInput) - Single-line text input
@@ -57,8 +58,12 @@ first-class constraint — not an afterthought.
 
 - [Display](Display) - Badge, Card, Alert, Progress, Spinner, Kbd, and more
 - [Forms](Forms) - Checkbox, Switch, Slider, RadioGroup, Tabs, Accordion, and more
+- [SegmentedControl](SegmentedControl) - iOS-style segmented toggle bar
+- [NumberInput](NumberInput) - Numeric input with +/- buttons
 - [Form Validation](FormValidation) - Validators, error states, form-level validation
 - [Overlays](Overlays) - Tooltip, Popover, Dialog, DropdownMenu, Select, Toast
+- [TagInput](TagInput) - Multi-value input with removable tags
+- [SplitPane](SplitPane) - Resizable split view with drag handle
 - [Data & Advanced](DataDisplay) - Table, Calendar, Combobox, Command, and more
 
 ## Theme
