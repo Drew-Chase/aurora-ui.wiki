@@ -61,10 +61,16 @@ first-class constraint — not an afterthought.
 - [Forms](Forms) - Checkbox, Switch, Slider, RadioGroup, Tabs, Accordion, and more
 - [SegmentedControl](SegmentedControl) - iOS-style segmented toggle bar
 - [NumberInput](NumberInput) - Numeric input with +/- buttons
+- [RichTextEditor](RichTextEditor) - Rich text editing with bold/italic/underline
 - [Form Validation](FormValidation) - Validators, error states, form-level validation
 - [Overlays](Overlays) - Tooltip, Popover, Dialog, DropdownMenu, Select, Toast
+- [Sheet](Sheet) - Slide-in panel from screen edge
 - [TagInput](TagInput) - Multi-value input with removable tags
 - [SplitPane](SplitPane) - Resizable split view with drag handle
+- [ColorPicker](ColorPicker) - Color selection with hex/RGB
+- [TimePicker](TimePicker) - Time selection with hour/minute spinners
+- [DateRangePicker](DateRangePicker) - Dual-calendar date range selection
+- [DateTimePicker](DateTimePicker) - Combined date and time selection
 - [Data & Advanced](DataDisplay) - Table, Calendar, Combobox, Command, and more
 
 ## Theme
