@@ -53,6 +53,7 @@ first-class constraint — not an afterthought.
 
 - [Display](Display) - Badge, Card, Alert, Progress, Spinner, Kbd, and more
 - [Forms](Forms) - Checkbox, Switch, Slider, RadioGroup, Tabs, Accordion, and more
+- [Form Validation](FormValidation) - Validators, error states, form-level validation
 - [Overlays](Overlays) - Tooltip, Popover, Dialog, DropdownMenu, Select, Toast
 - [Data & Advanced](DataDisplay) - Table, Calendar, Combobox, Command, and more
 
