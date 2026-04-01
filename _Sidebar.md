@@ -57,6 +57,7 @@ first-class constraint — not an afterthought.
 ## Components
 
 - [Display](Display) - Badge, Card, Alert, Progress, Spinner, Kbd, and more
+- [Stepper](Stepper) - Step-by-step progress indicator
 - [Forms](Forms) - Checkbox, Switch, Slider, RadioGroup, Tabs, Accordion, and more
 - [SegmentedControl](SegmentedControl) - iOS-style segmented toggle bar
 - [NumberInput](NumberInput) - Numeric input with +/- buttons
