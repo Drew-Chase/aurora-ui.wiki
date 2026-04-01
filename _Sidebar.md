@@ -9,6 +9,7 @@ first-class constraint — not an afterthought.
 - [MultiWindow](MultiWindow) - Window spawning, modals, messaging
 - [Native Menu](NativeMenu) - OS menu bars (`menu` feature)
 - [System Tray](SystemTray) - System tray icons (`tray` feature)
+- [Threading](Threading) - Background tasks, thread-safe state
 
 ## Core
 
