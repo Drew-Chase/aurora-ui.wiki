@@ -7,6 +7,8 @@ first-class constraint — not an afterthought.
 
 - [App](App) - Application builder, windowing, and event loop
 - [MultiWindow](MultiWindow) - Window spawning, modals, messaging
+- [Native Menu](NativeMenu) - OS menu bars (`menu` feature)
+- [System Tray](SystemTray) - System tray icons (`tray` feature)
 
 ## Core
 
