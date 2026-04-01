@@ -40,6 +40,7 @@ first-class constraint — not an afterthought.
 
 - [Layout](Layout) - Column, Row, Stack, Positioned
 - [ScrollView](ScrollView) - Scrollable viewport with scrollbar
+- [VirtualList](VirtualList) - Virtualized list for large datasets
 - [Button](Button) - Styled button with any child content
 - [BoxWidget](BoxWidget) - Colored rectangle container
 - [TextInput](TextInput) - Single-line text input
