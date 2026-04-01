@@ -51,6 +51,7 @@ first-class constraint — not an afterthought.
 - [ContentSwitch](ContentSwitch) - Conditional child display
 - [Image](Image) - Raster image display (PNG, JPEG)
 - [Composite](Composite) - Stateful composites & `#[composite_widget]`
+- [TreeView](TreeView) - Hierarchical data with expand/collapse
 
 ## Components
 
