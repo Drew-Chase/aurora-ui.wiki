@@ -13,6 +13,7 @@ first-class constraint — not an afterthought.
 ## Core
 
 - [Color](Color) - Color utilities and color schemes
+- [Undo / Redo](UndoRedo) - UndoStack and text input undo
 
 ### Geometry
 
